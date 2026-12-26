@@ -10,6 +10,10 @@ function ObjectConstructor() {}
 
 ObjectConstructor.prototype.constructor = Object;
 
+function NullPrototypeConstructor() {}
+
+NullPrototypeConstructor.prototype = Object.create(null);
+
 test('main', t => {
 	t.true(isPlainObject({}));
 	t.true(isPlainObject({foo: true}));
@@ -35,6 +39,8 @@ test('main', t => {
 	t.false(isPlainObject(false));
 	t.false(isPlainObject(new ObjectConstructor()));
 	t.false(isPlainObject(Object.create({})));
+	t.false(isPlainObject(Object.create(Object.create(null))));
+	t.false(isPlainObject(new NullPrototypeConstructor()));
 
 	(function () {
 		t.false(isPlainObject(arguments)); // eslint-disable-line prefer-rest-params
